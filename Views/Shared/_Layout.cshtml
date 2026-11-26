@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> *@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/layout-redesign.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Layout-redesign.css" asp-append-version="true" />
     @if (isHome)
     {
         <link rel="stylesheet" href="~/css/home-redesign.css" asp-append-version="true" />
@@ -44,7 +44,7 @@
             </a>
 
             <nav class="main-nav" id="mainNav">
-                <a href="/" class="active">خانه</a>
+                <a href="/" class="@(isHome ? "active" : "")">خانه</a>
                 <a href="#services">خدمات</a>
                 <a href="#about">درباره ما</a>
                 <a href="#news">اخبار</a>
@@ -147,10 +147,10 @@
                 <div class="footer-col">
                     <h4>دسترسی سریع</h4>
                     <ul>
-                        <li><a href="#home">خانه</a></li>
-                        <li><a href="#services">خدمات</a></li>
-                        <li><a href="#news">اخبار</a></li>
-                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="/">خانه</a></li>
+                        <li><a href="/#services">خدمات</a></li>
+                        <li><a href="/#news">اخبار</a></li>
+                        <li><a href="/#about">درباره ما</a></li>
                         <li><a href="#contact">تماس با ما</a></li>
                     </ul>
                 </div>

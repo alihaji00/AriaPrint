@@ -13,7 +13,7 @@ namespace AriaPrint.Controllers
         {
             var firstName = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? "کاربر";
             var lastName = User.FindFirst(System.Security.Claims.ClaimTypes.Surname)?.Value ?? "";
-            var phone = User.Identity?.Name ?? "—";
+            var phone = User.FindFirst(System.Security.Claims.ClaimTypes.MobilePhone)?.Value ?? "-";
             var fullName = (firstName + " " + lastName).Trim();
             if (string.IsNullOrWhiteSpace(fullName)) fullName = "کاربر";
             var isAdmin = User.IsInRole("Admin");

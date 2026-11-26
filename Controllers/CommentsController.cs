@@ -14,18 +14,6 @@ namespace AriaPrint.Controllers
     {
         private readonly SetComments _commentService = new SetComments();
 
-        //UseLess Action:
-
-        //[HttpGet]
-        //public async Task<IActionResult> Comments(int newsId)
-        //{
-        //    var viewModel = new CommentsViewModel
-        //    {
-        //        CommentsList = await _commentService.GetCommentsAsync(newsId)
-        //    };
-        //    return View(viewModel);
-        //}
-
         [Authorize]
         [HttpPost]
         public async Task<IActionResult> Comments(NewCommentInput input)
@@ -68,6 +56,6 @@ namespace AriaPrint.Controllers
             return Ok();
         }
 
-        //public IActionResult ToggleLike(){}
+        //ToDo: public IActionResult ToggleLike(){}
     }
 }   

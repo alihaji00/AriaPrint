@@ -7,7 +7,10 @@
 
     // mode: "login" | "register" | "forgot"
     var mode = (Context.Request.Query["mode"].ToString() ?? "login").ToLower();
-    if (mode != "login" && mode != "register" && mode != "forgot") mode = "login";
+
+    //ToDo: add this later: 
+    // && mode != "forgot"
+    if (mode != "login" && mode != "register") mode = "login";
 
     var loginModel = new AriaPrint.Models.LoginViewModel();
     var registerModel = new AriaPrint.Models.RegisterViewModel();
@@ -103,12 +106,13 @@
                         <span data-valmsg-for="Password" data-valmsg-replace="true" class="auth-error"></span>
                     </div>
 
+                    @* TODO: RememberMe رو به سرور وصل کن، بعد disabled و is-disabled رو بردار *@
                     <div class="auth-row-between">
-                        <label class="auth-remember">
-                            <input type="checkbox" name="RememberMe">
+                        <label class="auth-remember is-disabled" title="به زودی">
+                            <input type="checkbox" name="RememberMe" disabled>
                             <span>مرا به خاطر بسپار</span>
                         </label>
-                        <button type="button" class="auth-link" data-go="forgot">رمز عبور را فراموش کردم</button>
+                        <button type="button" class="auth-link" data-go="forgot" disabled title="به زودی">رمز عبور را فراموش کردم</button>
                     </div>
 
                     <div asp-validation-summary="ModelOnly" class="auth-summary"></div>

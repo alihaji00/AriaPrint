@@ -41,5 +41,21 @@ namespace AriaPrint.Data_Access_Layer
 
             return await db.InsertDynamicAsync("AnswersTbl", insertData);
         }
+
+        public async Task<List<Answer>> GetAnswersByCommentsAsync(IEnumerable<int> commentIds)
+        {
+            var ids = commentIds.ToArray();
+            if (ids.Length == 0) return new List<Answer>();
+
+            var Result = await db.SelectAsync<Answer>(@"
+                SELECT [AnswerId], [Text], [Date], [LikesCount], [IsDelete],
+                       [DeleteTime], [IP], [Admin]
+                FROM [AriaPrintDB].[dbo].[AnswersTbl]
+                WHERE [AnswerId] IN @CommentIds AND (IsDelete = 0 OR IsDelete IS NULL)",
+                new { CommentIds = ids }
+            );
+
+            return Result.ToList();
+        }
     }
 }

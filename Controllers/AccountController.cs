@@ -120,6 +120,7 @@ namespace AriaPrint.Controllers
             {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(ClaimTypes.MobilePhone, user.PhoneNumber.ToString()),
+            new Claim(ClaimTypes.Name, "{user.FirstName} {user.LastName}".Trim()),
             new Claim(ClaimTypes.GivenName, user.FirstName),
             new Claim(ClaimTypes.Surname, user.LastName),
             new Claim(ClaimTypes.Role, user.Role)

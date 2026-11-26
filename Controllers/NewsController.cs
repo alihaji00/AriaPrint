@@ -4,6 +4,7 @@ using AriaPrint.Models;
 using AriaPrint.Repository;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace AriaPrint.Controllers
@@ -18,14 +19,15 @@ namespace AriaPrint.Controllers
         {
             var NewsPage = new FindNewsPageById(id);
             var News = await NewsPage.GetNews();
+            if (News==null)
+            {
+                return NotFound();
+            }
             var Model = new NewsViewModel(News);
 
             var comments = await _commentService.GetCommentsAsync(id);
-            var answers = new List<Answer>();
-            foreach (var c in comments)
-            {
-                answers.AddRange(await _answerService.GetAnswersAsync(c.CommentId));
-            }
+            var answers = await _answerService.GetAnswersByCommentsAsync(comments.Select(C => C.CommentId));
+            
 
             ViewData["CommentsModel"] = new CommentsViewModel
             {

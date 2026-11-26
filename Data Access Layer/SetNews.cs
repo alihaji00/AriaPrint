@@ -14,16 +14,8 @@ namespace AriaPrint.Data_Access_Layer
 
             var db = new ClassSQL();
             var Result = await db.SelectAsync<News>(@"
-            SELECT TOP (1000) [Id]
-            ,[Content]
-            ,[IsNew]
-            ,[PictureUrl]
-            ,[Summary]
-            ,[PageUrl]
-            ,[Title]
-            ,[Category]
-            ,[Author]
-            ,[ReleaseDate]
+            SELECT TOP (1000) [Id] ,[Content] ,[IsNew] ,[PictureUrl] ,[Summary]
+            ,[PageUrl] ,[Title] ,[Category] ,[Author] ,[ReleaseDate]
             ,[Documents] AS DocumentsJson
             ,[Conditions] AS ConditionsJson
             ,[deadline]
@@ -35,7 +27,21 @@ namespace AriaPrint.Data_Access_Layer
             }
 
             return NewsList;
+        }
 
+        public async Task<News?> GetNewsByIdAsync(int id)
+        {
+            var db = new ClassSQL();
+            return await db.SelectOneAsync<News>(@"
+             SELECT [Id], [Content], [IsNew], [PictureUrl], [Summary], [PageUrl],
+                    [Title], [Category], [Author], [ReleaseDate],
+                    [Documents] AS DocumentsJson,
+                    [Conditions] AS ConditionsJson,
+                    [deadline]
+             FROM [AriaPrintDB].[dbo].[NewsTbl]
+             WHERE [Id] = @Id",
+                new { Id = id }
+            );
         }
     }
 }

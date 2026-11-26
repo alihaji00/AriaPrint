@@ -3594,6 +3594,13 @@ section {
         cursor: pointer;
     }
 
+    .auth-remember.is-disabled,
+    .auth-remember.is-disabled input,
+    .auth-remember.is-disabled span {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
 .auth-link {
     background: none;
     border: none;
@@ -3609,6 +3616,13 @@ section {
 
     .auth-link:hover {
         color: var(--cyan-200);
+    }
+
+    .auth-link:disabled,
+    .auth-link:disabled:hover {
+        opacity: .5;
+        cursor: not-allowed;
+        color: var(--sky-400);
     }
 
 .auth-error {
