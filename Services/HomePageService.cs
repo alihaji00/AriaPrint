@@ -5,10 +5,11 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.Intrinsics.X86;
 using System.Threading.Tasks;
+using AriaPrint.DataAccess;
 
-namespace AriaPrint.DataAccess
+namespace AriaPrint.Services
 {
-    public class SetIndexContent
+    public class HomePageService
     {
         public async Task<IndexViewModel> GetAllLists()
         {
@@ -23,7 +24,7 @@ namespace AriaPrint.DataAccess
 
         private async Task<List<News>> GetNewsListAsync()
         {
-            var News = new SetNews();
+            var News = new NewsRepository();
             var NewsList = await News.GetNewsAsync();
             return NewsList;
         }

@@ -14,8 +14,8 @@ namespace AriaPrint.Models
         }
         public async Task<List<News>> GetNewsAsync()
         {
-            SetNews setNews = new();
-            var NewsList = await setNews.GetNewsAsync();
+            NewsRepository NewsRepository = new();
+            var NewsList = await NewsRepository.GetNewsAsync();
             return NewsList;
         }
     }

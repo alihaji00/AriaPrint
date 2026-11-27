@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AriaPrint.DataAccess
 {
-    public class SetNews
+    public class NewsRepository
     {
         public async Task<List<News>> GetNewsAsync() 
         {

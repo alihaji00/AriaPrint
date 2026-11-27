@@ -6,7 +6,7 @@ using Microsoft.Data.SqlClient;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
 
-namespace AriaPrint.BL
+namespace AriaPrint.DataAccess
 {
     public class UserRepository
     {

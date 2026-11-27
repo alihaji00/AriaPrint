@@ -11,14 +11,14 @@ namespace AriaPrint.Controllers
 {
     public class NewsController : Controller
     {
-        private readonly SetComments _commentService = new SetComments();
-        private readonly SetAnswers _answerService = new SetAnswers();
+        private readonly CommentsRepository _commentService = new CommentsRepository();
+        private readonly AnswersRepository _answerService = new AnswersRepository();
+        private readonly NewsRepository _newsService = new NewsRepository();
 
         [Route("News/{id}")]
         public async Task<IActionResult> News(int id)
         {
-            var NewsPage = new FindNewsPageById(id);
-            var News = await NewsPage.GetNews();
+            var News = await _newsService.GetNewsByIdAsync(id);
             if (News==null)
             {
                 return NotFound();
@@ -43,8 +43,7 @@ namespace AriaPrint.Controllers
         [Route("AllNews")]
         public async Task<IActionResult> AllNews()
         {
-            SetAllNewsPage SetAllNewsPage = new();
-            var NewsList = await SetAllNewsPage.GetNewsList();
+            var NewsList = await _newsService.GetNewsAsync();
             var Model = new AllNewsViewModel
             {
                 News = NewsList

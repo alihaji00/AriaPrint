@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AriaPrint.DataAccess
 {
-    public class SetComments
+    public class CommentsRepository
     {
         ClassSQL db = new();
         public async Task<List<Comment>> GetCommentsAsync(int newsId)

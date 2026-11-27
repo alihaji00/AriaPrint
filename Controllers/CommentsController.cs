@@ -12,7 +12,7 @@ namespace AriaPrint.Controllers
 {
     public class CommentsController : Controller
     {
-        private readonly SetComments _commentService = new SetComments();
+        private readonly CommentsRepository _commentService = new CommentsRepository();
 
         [Authorize]
         [HttpPost]

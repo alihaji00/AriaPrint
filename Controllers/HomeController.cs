@@ -1,5 +1,5 @@
 ﻿using AriaPrint.BL;
-using AriaPrint.DataAccess;
+using AriaPrint.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System.Threading.Tasks;
@@ -17,7 +17,7 @@ namespace AriaPrint.Controllers
 
         public async Task<IActionResult> Index()
         {
-            SetIndexContent SetModelViewModel = new();
+            HomePageService SetModelViewModel = new();
             var Model = await SetModelViewModel.GetAllLists();
             return View(Model);
         }
