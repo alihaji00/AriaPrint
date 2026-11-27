@@ -1,6 +1,4 @@
-﻿using System.Numerics;
-
-namespace AriaPrint.Entity
+﻿namespace AriaPrint.Entities
 {
     public class Comment
     {

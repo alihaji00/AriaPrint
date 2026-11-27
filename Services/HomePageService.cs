@@ -1,6 +1,6 @@
 ﻿using AriaPrint.Controllers;
 using AriaPrint.Models;
-using AriaPrint.Entity;
+using AriaPrint.Entities;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Intrinsics.X86;

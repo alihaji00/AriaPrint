@@ -1,6 +1,6 @@
-﻿using AriaPrint.BL;
-using AriaPrint.DataAccess;
-using AriaPrint.Entity;
+﻿using AriaPrint.DataAccess;
+using AriaPrint.Entities;
+using AriaPrint.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;

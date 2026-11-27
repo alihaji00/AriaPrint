@@ -1,4 +1,4 @@
-﻿namespace AriaPrint.Entity
+﻿namespace AriaPrint.Entities
 {
     public class WhyUsCard
     {

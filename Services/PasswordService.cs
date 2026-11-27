@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
-namespace AriaPrint.BL
+
+namespace AriaPrint.Services
 {
     public class PasswordService
     {

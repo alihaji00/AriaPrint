@@ -1,4 +1,4 @@
-﻿using AriaPrint.Entity;
+﻿using AriaPrint.Entities;
 using System.Collections.Generic;
 
 namespace AriaPrint.Models

@@ -1,5 +1,4 @@
-﻿using AriaPrint.BL;
-using AriaPrint.Services;
+﻿using AriaPrint.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System.Threading.Tasks;

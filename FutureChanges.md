@@ -13,7 +13,7 @@
 
 ### قابلیت‌ها
 - [ ] **«مرا به خاطر بسپار»**: `LoginViewModel.RememberMe`، `SignInUserAsync(user, rememberMe)`، و `ExpireTimeSpan` کوتاه‌تر برای حالت بدون تیک (`Login.cshtml` خط ۱۰۷، `AccountController.cs` خط ۱۲۷).
-- [ ] **فیلتر و جستجو توی «همه اخبار»**: دسته (پیام نور، آزاد، ...) و جستجوی متنی (مثلاً «استخدامی بانک سینا»). توی SQL و پارامتریک نوشته بشه، نه توی حافظه. (`AllNews.cshtml`، `NewsController.AllNews()`، `SetAllNewsPage`)
+- [ ] **فیلتر و جستجو توی «همه اخبار»**: دسته (پیام نور، آزاد، ...) و جستجوی متنی (مثلاً «استخدامی بانک سینا»). توی SQL و پارامتریک نوشته بشه، نه توی حافظه. (`AllNews.cshtml`، `NewsController.AllNews()`، `NewsRepository.GetNewsAsync()`)
 - [ ] **نشانگر قدرت رمز (ثبت‌نام) همیشه حداکثر «خوب» می‌ده.**
   - `Views/Account/Register.cshtml` (حدود خط ۱۸۲ تا ۲۰۶، تابع `score`) و کد تکراری‌اش توی `Login.cshtml` (خط ۳۰۰ تا ۳۲۹).
   - علت: `score` حداکثر ۴ برمی‌گردونه (`Math.min(4, s)`) ولی ۵ برچسب داره، پس «عالی» هیچ‌وقت نشون داده نمی‌شه.

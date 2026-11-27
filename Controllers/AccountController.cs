@@ -1,6 +1,5 @@
-﻿using AriaPrint.BL;
-using AriaPrint.Models;
-using AriaPrint.Entity;
+﻿using AriaPrint.Models;
+using AriaPrint.Entities;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
@@ -10,6 +9,7 @@ using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using AriaPrint.DataAccess;
+using AriaPrint.Services;
 
 namespace AriaPrint.Controllers
 {
