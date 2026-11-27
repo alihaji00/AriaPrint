@@ -1,12 +1,12 @@
 ﻿using AriaPrint.Controllers;
-using AriaPrint.Data_Access_Layer;
-using AriaPrint.Repository;
+using AriaPrint.Models;
+using AriaPrint.Entity;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Intrinsics.X86;
 using System.Threading.Tasks;
 
-namespace AriaPrint.Models
+namespace AriaPrint.DataAccess
 {
     public class SetIndexContent
     {

@@ -1,8 +1,6 @@
-﻿using AriaPrint.Data_Access_Layer;
-using AriaPrint.Repository;
-using Microsoft.AspNetCore.Http.HttpResults;
+﻿using AriaPrint.DataAccess;
+using AriaPrint.Entity;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace AriaPrint.BL

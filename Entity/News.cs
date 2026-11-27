@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Text.Json;
 
-namespace AriaPrint.Repository
+namespace AriaPrint.Entity
 {
     public class News
     {

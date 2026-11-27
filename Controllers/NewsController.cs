@@ -1,7 +1,7 @@
 ﻿using AriaPrint.BL;
-using AriaPrint.Data_Access_Layer;
+using AriaPrint.DataAccess;
 using AriaPrint.Models;
-using AriaPrint.Repository;
+using AriaPrint.Entity;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,11 +1,11 @@
-﻿using AriaPrint.Repository;
+﻿using AriaPrint.Entity;
 using Common.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace AriaPrint.Data_Access_Layer
+namespace AriaPrint.DataAccess
 {
     public class SetComments
     {

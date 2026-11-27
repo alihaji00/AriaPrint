@@ -1,8 +1,8 @@
-﻿using AriaPrint.Repository;
+﻿using AriaPrint.Entity;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace AriaPrint.Data_Access_Layer
+namespace AriaPrint.DataAccess
 {
     public class SetAllNewsPage
     {

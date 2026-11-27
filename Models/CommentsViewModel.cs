@@ -1,5 +1,5 @@
-﻿using AriaPrint.Data_Access_Layer;
-using AriaPrint.Repository;
+﻿using AriaPrint.DataAccess;
+using AriaPrint.Entity;
 using System.Collections.Generic;
 
 namespace AriaPrint.Models

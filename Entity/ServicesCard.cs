@@ -1,4 +1,4 @@
-﻿namespace AriaPrint.Repository
+﻿namespace AriaPrint.Entity
 {
     public class ServicesCard
     { 

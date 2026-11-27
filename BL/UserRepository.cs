@@ -1,5 +1,5 @@
 ﻿#nullable enable
-using AriaPrint.Repository;
+using AriaPrint.Entity;
 using Dapper;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Data.SqlClient;

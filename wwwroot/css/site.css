@@ -2322,6 +2322,11 @@ section {
     transition: color .2s ease;
 }
 
+    .qa-like-btn:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
     .qa-like-btn svg {
         width: 14px;
         height: 14px;

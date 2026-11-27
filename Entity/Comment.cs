@@ -1,6 +1,6 @@
 ﻿using System.Numerics;
 
-namespace AriaPrint.Repository
+namespace AriaPrint.Entity
 {
     public class Comment
     {
