@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>خطا | آریا پرینت</title>
+    <script>
+        // same theme switch the site uses (localStorage "theme")
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light-theme'); } catch (e) { }
+    </script>
+    <style>
+           @font-face {
+               font-family: 'Vazirmatn';
+               src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+               font-weight: 400;
+               font-display: swap;
+           }
+
+           @font-face {
+               font-family: 'Vazirmatn';
+               src: url('/fonts/Vazirmatn-Medium.woff2') format('woff2');
+               font-weight: 500;
+               font-display: swap;
+           }
+
+           @font-face {
+               font-family: 'Vazirmatn';
+               src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+               font-weight: 800;
+               font-display: swap;
+           }
+
+           :root {
+               --bg: #050a23;
+               --glow: #102a82;
+               --ink: #eef1f8;
+               --muted: #b6c3e0;
+               --blue: #4d8bff;
+               --blue-hover: #3a72ff;
+               --paper: #f3f5fb;
+               --paper-line: #d5dbeb;
+               --paper-ghost: #aab6d6;
+               --redact: #0b1d5e;
+               --slot-top: #1c2d70;
+               --slot-bottom: #0b1d5e;
+               --c404: #f472b6;
+               --c403: #fbbf24;
+               --c500: #f87171;
+               --accent: var(--c404);
+           }
+
+           html.light-theme {
+               --bg: #f4f6fc;
+               --glow: #cddaff;
+               --ink: #0b1d5e;
+               --muted: #46557f;
+               --blue: #1f4fd8;
+               --blue-hover: #1840b5;
+               --paper: #ffffff;
+               --paper-line: #cfd7ea;
+               --paper-ghost: #9aa8cc;
+               --c404: #d6317f;
+               --c403: #c98a00;
+               --c500: #d93636;
+           }
+
+           body[data-v="403"] {
+               --accent: var(--c403);
+           }
+
+           body[data-v="500"] {
+               --accent: var(--c500);
+           }
+
+           *, *::before, *::after {
+               box-sizing: border-box;
+           }
+
+           html, body {
+               height: 100%;
+               margin: 0;
+           }
+
+           body {
+               display: grid;
+               place-items: center;
+               padding: 24px;
+               overflow-x: hidden;
+               font-family: 'Vazirmatn', Tahoma, sans-serif;
+               color: var(--ink);
+               background: radial-gradient(60% 50% at 50% 0%, var(--glow) 0%, transparent 70%), var(--bg);
+           }
+
+           main {
+               width: min(100%, 440px);
+               text-align: center;
+           }
+
+           /* ---------- printer + paper ---------- */
+           .stage {
+               position: relative;
+               width: 280px;
+               height: 310px;
+               margin: 0 auto 26px;
+           }
+
+           .slot {
+               position: absolute;
+               inset: 0 0 auto 0;
+               height: 34px;
+               z-index: 2;
+               border-radius: 14px;
+               background: linear-gradient(var(--slot-top), var(--slot-bottom));
+               border: 1px solid rgba(255,255,255,.16);
+               box-shadow: 0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.12);
+           }
+
+               .slot::after { /* dark opening the paper comes out of */
+                   content: "";
+                   position: absolute;
+                   inset: 14px 30px auto;
+                   height: 6px;
+                   border-radius: 3px;
+                   background: #020514;
+                   box-shadow: inset 0 1px 2px rgba(0,0,0,.8);
+               }
+
+           .led {
+               position: absolute;
+               top: 12px;
+               left: 12px;
+               width: 9px;
+               height: 9px;
+               border-radius: 50%;
+               background: var(--accent);
+               box-shadow: 0 0 8px var(--accent);
+           }
+           /* small label above the paper exit line (the paper covers everything below y=17px) */
+           .brand {
+               position: absolute;
+               top: 3px;
+               right: 14px;
+               font-size: 9px;
+               line-height: 1;
+               letter-spacing: .6px;
+               color: #fff;
+               opacity: .7;
+               direction: ltr;
+           }
+
+           /* clips only above the middle of the opening, so the paper comes out of the slot
+        but can still bend and drop freely at the sides and bottom */
+           .paper-wrap {
+               position: absolute;
+               inset: 17px 36px 0;
+               z-index: 3;
+               clip-path: inset(0 -300px -300px -300px);
+           }
+
+           .paper {
+               --out: 240px;
+               position: absolute;
+               inset: 0 0 auto 0;
+               height: 280px;
+               padding: 24px 20px;
+               display: flex;
+               flex-direction: column;
+               justify-content: space-between;
+               background: var(--paper);
+               border-radius: 0 0 6px 6px;
+               box-shadow: 0 12px 30px rgba(0,0,0,.35);
+               transform: translateY(-100%);
+               transition: transform 3.2s cubic-bezier(.3,.5,.4,1);
+           }
+
+               .paper.out {
+                   transform: translateY(calc(-100% + var(--out)));
+               }
+
+           .lines i {
+               display: block;
+               height: 8px;
+               border-radius: 4px;
+               background: var(--paper-line);
+               margin-bottom: 12px;
+           }
+
+               .lines i:nth-child(1) {
+                   width: 70%;
+               }
+
+               .lines i:nth-child(2) {
+                   width: 94%;
+               }
+
+               .lines i:nth-child(3) {
+                   width: 82%;
+               }
+
+               .lines i:nth-child(4) {
+                   width: 58%;
+               }
+
+           .stamp {
+               align-self: center;
+               margin-bottom: 6px;
+               padding: 8px 18px;
+               line-height: 1;
+               font-weight: 800;
+               font-size: 38px;
+               color: var(--accent);
+               border: 4px solid var(--accent);
+               border-radius: 10px;
+               transform: rotate(-6deg);
+               animation: pop .35s 2.6s both;
+           }
+
+           @keyframes pop {
+               from {
+                   opacity: 0;
+                   transform: rotate(-6deg) scale(1.7);
+               }
+
+               to {
+                   opacity: 1;
+                   transform: rotate(-6deg) scale(1);
+               }
+           }
+
+           /* 404: nothing was printed */
+           .qmark {
+               display: none;
+           }
+
+           body[data-v="404"] .qmark, body[data-v="x"] .qmark {
+               display: block;
+               position: absolute;
+               inset: 62px 0 auto;
+               text-align: center;
+               font-size: 76px;
+               font-weight: 800;
+               line-height: 1;
+               color: var(--paper-ghost);
+               animation: sway 3s ease-in-out infinite;
+           }
+
+           @keyframes sway {
+               50% {
+                   rotate: 8deg;
+               }
+           }
+
+           body[data-v="404"] .lines i, body[data-v="x"] .lines i {
+               background: transparent;
+               border: 2px dashed var(--paper-line);
+               height: 10px;
+           }
+
+           /* 403: classified page, text gets redacted */
+           body[data-v="403"] .lines i {
+               background: var(--redact);
+               transform: scaleX(0);
+               transform-origin: right;
+               animation: redact .5s forwards;
+           }
+
+               body[data-v="403"] .lines i:nth-child(1) {
+                   animation-delay: 2.0s;
+               }
+
+               body[data-v="403"] .lines i:nth-child(2) {
+                   animation-delay: 2.3s;
+               }
+
+               body[data-v="403"] .lines i:nth-child(3) {
+                   animation-delay: 2.6s;
+               }
+
+               body[data-v="403"] .lines i:nth-child(4) {
+                   animation-delay: 2.9s;
+               }
+
+           body[data-v="403"] .stamp {
+               animation-delay: 3.4s;
+               font-size: 32px;
+           }
+
+           @keyframes redact {
+               to {
+                   transform: scaleX(1);
+               }
+           }
+
+           /* 500: paper jam */
+           body[data-v="500"] .paper {
+               --out: 96px;
+               padding-top: 30px;
+               clip-path: polygon(0 0,100% 0,100% 80%,88% 90%,76% 79%,62% 92%,50% 81%,36% 93%,24% 82%,12% 91%,0 80%);
+               background-image: repeating-linear-gradient(115deg, transparent 0 16px, rgba(0,0,0,.07) 16px 18px);
+               animation: jam .45s steps(2, end) infinite;
+           }
+
+           @keyframes jam {
+               0% {
+                   rotate: -2.5deg;
+                   translate: 0 0;
+               }
+
+               100% {
+                   rotate: 1.5deg;
+                   translate: 2px 0;
+               }
+           }
+
+           body[data-v="500"] .stamp {
+               animation: none;
+               border: 0;
+               font-size: 56px;
+               padding: 0;
+               align-self: center;
+               margin-bottom: 18px;
+           }
+
+           body[data-v="500"] .led {
+               animation: blink .8s steps(2, end) infinite;
+           }
+
+           @keyframes blink {
+               50% {
+                   opacity: .15;
+               }
+           }
+
+           /* ---------- text + buttons ---------- */
+           h1 {
+               margin: 0 0 10px;
+               font-size: 28px;
+               font-weight: 800;
+           }
+
+           .msg {
+               margin: 0 auto 8px;
+               max-width: 36ch;
+               line-height: 2;
+               color: var(--muted);
+           }
+
+           .code {
+               margin: 0 0 24px;
+               font-size: 13px;
+               color: var(--muted);
+               opacity: .8;
+           }
+
+           .actions {
+               display: flex;
+               flex-wrap: wrap;
+               justify-content: center;
+               gap: 10px;
+           }
+
+           .btn {
+               display: inline-block;
+               padding: 12px 28px;
+               border-radius: 12px;
+               border: 2px solid var(--blue);
+               font: inherit;
+               font-weight: 500;
+               text-decoration: none;
+               cursor: pointer;
+               color: #fff;
+               background: var(--blue);
+               transition: background .2s;
+           }
+
+               .btn:hover {
+                   background: var(--blue-hover);
+                   border-color: var(--blue-hover);
+               }
+
+               .btn.ghost {
+                   background: transparent;
+                   color: var(--ink);
+                   border-color: var(--muted);
+               }
+
+                   .btn.ghost:hover {
+                       background: rgba(127,127,127,.15);
+                   }
+
+               .btn:focus-visible {
+                   outline: 3px solid #a5e3ff;
+                   outline-offset: 3px;
+               }
+
+           @media (prefers-reduced-motion: reduce) {
+               *, *::before, *::after {
+                   animation: none !important;
+                   transition: none !important;
+               }
+
+               body[data-v="403"] .lines i {
+                   transform: none;
+               }
+
+               .stamp {
+                   opacity: 1;
+               }
+           }
+
+           @media (max-width: 380px) {
+               h1 {
+                   font-size: 23px;
+               }
+
+               .stage {
+                   transform: scale(.9);
+               }
+           }
+    </style>
+</head>
+<body data-v="404">
+    <main>
+        <div class="stage" aria-hidden="true">
+            <div class="slot"><i class="led"></i><span class="brand">AriaPrint</span></div>
+            <div class="paper-wrap">
+                <div class="paper" id="paper">
+                    <div class="qmark">؟</div>
+                    <div class="lines"><i></i><i></i><i></i><i></i></div>
+                    <div class="stamp" id="stamp"></div>
+                </div>
+            </div>
+        </div>
+
+        <h1 id="title"></h1>
+        <p class="msg" id="msg"></p>
+        <p class="code" id="codeLine"></p>
+        <div class="actions" id="actions"></div>
+        <noscript><p class="msg">خطایی رخ داد. از <a href="/">صفحه اصلی</a> دوباره شروع کنید.</p></noscript>
+    </main>
+
+    <script>
+  (function () {
+    // {{CODE}} is replaced by the server. Opened directly, use /error.html?code=403 to preview.
+    var code = parseInt('{{CODE}}', 10);
+    if (!code) code = parseInt(new URLSearchParams(location.search).get('code'), 10) || 404;
+
+    var fa = function (n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+    var HOME = ['بازگشت به خانه', '/'];
+
+    var variants = {
+      '404': {
+        title: 'صفحه پیدا نشد',
+        msg: 'آدرسی که باز کردید وجود نداره یا جابه‌جا شده. از صفحه اصلی دوباره شروع کنید.',
+        stamp: fa(404),
+        actions: [HOME, ['همه اخبار', '/News/AllNews', 'ghost']]
+      },
+      '403': {
+        title: 'دسترسی ممنوع',
+        msg: 'حساب شما اجازه‌ی دیدن این صفحه رو نداره. اگه با حساب دیگه‌ای ثبت‌نام کردید، با همون وارد بشید.',
+        stamp: 'ممنوع',
+        actions: [['ورود به حساب', '/Account/Login'], HOME.concat('ghost')]
+      },
+      '500': {
+        title: 'خطایی در سرور رخ داد',
+        msg: 'خطایی از سمت سرور پیش اومد و درخواست شما انجام نشد. چند لحظه صبر کنید و دوباره امتحان کنید. اگه تکرار شد، به پشتیبانی خبر بدید.',
+        stamp: '!',
+        actions: [['تلاش دوباره', '#retry'], HOME.concat('ghost')]
+      },
+      'x': {
+        title: 'درخواست انجام نشد',
+        msg: 'سرور این درخواست رو نپذیرفت. از صفحه اصلی دوباره شروع کنید.',
+        stamp: fa(code),
+        actions: [HOME]
+      }
+    };
+
+    var key = code === 404 ? '404' : code === 403 ? '403' : code >= 500 ? '500' : 'x';
+    var v = variants[key];
+
+    document.body.setAttribute('data-v', key);
+    document.title = v.title + ' | آریا پرینت';
+    document.getElementById('title').textContent = v.title;
+    document.getElementById('msg').textContent = v.msg;
+    document.getElementById('codeLine').textContent = 'کد خطا: ' + fa(code);
+    document.getElementById('stamp').textContent = v.stamp;
+
+    var box = document.getElementById('actions');
+    v.actions.forEach(function (a) {
+      var el = document.createElement('a');
+      el.className = 'btn' + (a[2] ? ' ' + a[2] : '');
+      el.textContent = a[0];
+      el.href = a[1];
+      if (a[1] === '#retry') el.addEventListener('click', function (e) { e.preventDefault(); location.reload(); });
+      box.appendChild(el);
+    });
+
+    // paper slides out right after the first paint
+    var paper = document.getElementById('paper');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { paper.classList.add('out'); }); });
+  })();
+    </script>
+</body>
+</html>

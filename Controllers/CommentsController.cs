@@ -41,14 +41,14 @@ namespace AriaPrint.Controllers
         public async Task<IActionResult> Delete(int commentId)
         {
             var comment = await _commentService.GetCommentByIdAsync(commentId);
-            if (comment.CommentId == 0) return NotFound();
+            if (comment.CommentId == 0) return NotFound(); //404
 
             var isMod = User.IsInRole("Admin") || User.IsInRole("Moderator");
             var myPhone = long.Parse(User.FindFirst(ClaimTypes.MobilePhone)!.Value);
 
             if (!isMod && comment.PhoneNumber != myPhone)
             {
-                return StatusCode(403); //You Cant delete comment from others Unless your an admin
+                return StatusCode(403); //403
             }
 
             await _commentService.DeleteCommentAsync(commentId);

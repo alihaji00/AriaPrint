@@ -113,7 +113,7 @@ namespace AriaPrint.Controllers
         }
 
         [HttpGet]
-        public IActionResult AccessDenied() => View();
+        public IActionResult AccessDenied() => StatusCode(403);
 
         private async Task SignInUserAsync(AppUser user)
         {

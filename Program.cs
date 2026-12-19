@@ -1,6 +1,7 @@
 ﻿using AriaPrint.DataAccess;
 using AriaPrint.Entities;
 using AriaPrint.Services;
+using AriaPrint.Tools;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
@@ -105,14 +106,19 @@ if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
 }
-
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+else
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseExceptionHandler(errorApp => errorApp.Run(ctx => ErrorPage.WriteAsync(ctx, 500)));
     app.UseHsts();
 }
+
+app.UseStatusCodePages(async ctx =>
+{
+    if (ctx.HttpContext.Request.Headers.Accept.ToString().Contains("text/html"))
+        await ErrorPage.WriteAsync(ctx.HttpContext, ctx.HttpContext.Response.StatusCode);
+});
+
+app.UseHttpsRedirection();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
