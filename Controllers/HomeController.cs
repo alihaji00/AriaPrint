@@ -20,19 +20,5 @@ namespace AriaPrint.Controllers
             var Model = await SetModelViewModel.GetAllLists();
             return View(Model);
         }
-
-        [Route("Home/StatusCode")]
-        public IActionResult StatusCode(int code)
-        {
-            Response.StatusCode = code;
-            return View(code);
-        }
-
-        [Route("Home/Error")]
-        public IActionResult Error()
-        {
-            Response.StatusCode = 500;
-            return View();
-        }
     }
 }

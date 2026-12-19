@@ -20,7 +20,7 @@ namespace AriaPrint.Controllers
             var News = await _newsService.GetNewsByIdAsync(id);
             if (News==null)
             {
-                return NotFound(); //404
+                return NotFound();
             }
             var Model = new NewsViewModel(News);
 

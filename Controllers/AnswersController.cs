@@ -18,7 +18,7 @@ namespace AriaPrint.Controllers
         public async Task<IActionResult> Answers(Answer newAnswer)
         {
             var parentComment = await _commentService.GetCommentByIdAsync(newAnswer.AnswerId);
-            if (parentComment.CommentId == 0) return NotFound(); //404
+            if (parentComment.CommentId == 0) return NotFound();
 
             if (ModelState.IsValid)
             {
