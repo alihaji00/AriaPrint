@@ -22,7 +22,10 @@ namespace AriaPrint.Controllers
             {
                 return NotFound();
             }
-            var Model = new NewsViewModel(News);
+            var Model = new NewsViewModel(News)
+            {
+                LatestNews = await _newsService.GetLatestNewsAsync(20, id)
+            };
 
             var comments = await _commentService.GetCommentsAsync(id);
             var answers = await _answerService.GetAnswersByCommentsAsync(comments.Select(C => C.CommentId));

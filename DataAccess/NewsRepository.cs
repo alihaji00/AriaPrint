@@ -1,25 +1,26 @@
-﻿using AriaPrint.Models;
-using AriaPrint.Entities;
+﻿using AriaPrint.Entities;
+using AriaPrint.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace AriaPrint.DataAccess
 {
     public class NewsRepository
     {
-        public async Task<List<News>> GetNewsAsync() 
+        public async Task<List<News>> GetNewsAsync()
         {
             var NewsList = new List<News>();
 
             var db = new ClassSQL();
             var Result = await db.SelectAsync<News>(@"
-            SELECT TOP (1000) [Id] ,[Content] ,[IsNew] ,[PictureUrl] ,[Summary]
-            ,[PageUrl] ,[Title] ,[Category] ,[Author] ,[ReleaseDate]
-            ,[Documents] AS DocumentsJson
-            ,[Conditions] AS ConditionsJson
-            ,[deadline]
-            FROM [AriaPrintDB].[dbo].[NewsTbl]");
+        SELECT TOP (1000) [Id] ,[Content] ,[IsNew] ,[PictureUrl] ,[Summary]
+        ,[PageUrl] ,[Title] ,[Category] ,[Author] ,[ReleaseDate]
+        ,[Documents] AS DocumentsJson
+        ,[Conditions] AS ConditionsJson
+        ,[deadline]
+        FROM [AriaPrintDB].[dbo].[NewsTbl]");
 
             foreach (var item in Result)
             {
@@ -33,15 +34,28 @@ namespace AriaPrint.DataAccess
         {
             var db = new ClassSQL();
             return await db.SelectOneAsync<News>(@"
-             SELECT [Id], [Content], [IsNew], [PictureUrl], [Summary], [PageUrl],
-                    [Title], [Category], [Author], [ReleaseDate],
-                    [Documents] AS DocumentsJson,
-                    [Conditions] AS ConditionsJson,
-                    [deadline]
-             FROM [AriaPrintDB].[dbo].[NewsTbl]
-             WHERE [Id] = @Id",
+        SELECT [Id], [Content], [IsNew], [PictureUrl], [Summary], [PageUrl],
+        [Title], [Category], [Author], [ReleaseDate],
+        [Documents] AS DocumentsJson,
+        [Conditions] AS ConditionsJson,
+        [deadline]
+        FROM [AriaPrintDB].[dbo].[NewsTbl]
+        WHERE [Id] = @Id",
                 new { Id = id }
             );
+        }
+
+        public async Task<List<News>> GetLatestNewsAsync(int count, int excludeId)
+        {
+            var db = new ClassSQL();
+            var result = await db.SelectAsync<News>(@"
+        SELECT TOP (@Count) [Id], [PictureUrl], [Category], [Title], [ReleaseDate]
+        FROM [AriaPrintDB].[dbo].[NewsTbl]
+        WHERE [Id] <> @ExcludeId
+        ORDER BY [Id] DESC",
+                new { Count = count, ExcludeId = excludeId });
+
+            return result.ToList();
         }
     }
 }

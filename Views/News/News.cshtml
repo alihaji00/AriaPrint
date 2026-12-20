@@ -163,20 +163,25 @@
                             <h4>آخرین اخبار</h4>
                         </div>
 
-                        <div class="related-list">
+                        @{
+                            const int pageSize = 4;
+                        }
 
-                            @{
-                                // var Newest4 = Model.GetNews().OrderByDescending(n => n.Id).Take(4).ToArray();
-                                var News = (await Model.GetNewsAsync()).ToArray();
-                                foreach (var item in News)
-                                {
-                                    <partial name="_NewsList" model="item"></partial>
-                                }
+                        <div class="related-list" id="relatedList" data-page-size="@pageSize">
+                            @for (int i = 0; i < Model.LatestNews.Count; i++)
+                            {
+                                var vd = new ViewDataDictionary(ViewData) { ["Hidden"] = i >= pageSize };
+                                <partial name="_NewsList" model="Model.LatestNews[i]" view-data="vd" />
                             }
-
                         </div>
 
-                        <a href="aria-cafenet.html#news" class="related-more"><span>مشاهده همه اخبار</span><svg><use href="#i-chevron-left"></use></svg></a>
+                        @if (Model.LatestNews.Count > pageSize)
+                        {
+                            <a href="#" class="related-more" id="relatedMore" role="button">
+                                <span>نمایش بیشتر</span>
+                                <svg><use href="#i-chevron-left"></use></svg>
+                            </a>
+                        }
                     </div>
                 </aside>
 
