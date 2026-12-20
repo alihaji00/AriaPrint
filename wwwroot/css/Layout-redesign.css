@@ -313,3 +313,16 @@
         padding: 48px 20px 40px;
     }
 }
+
+/* bell button: reuses .theme-toggle look, only tightens spacing next to the sun */
+.theme-toggle.notif-btn {
+    margin-inline-start: calc(10px - clamp(16px, 2.4vw, 32px));
+}
+
+@media (max-width: 780px) {
+    /* the sun already pushes the actions to the edge with margin-inline-start:auto;
+       the bell must not add a second auto margin */
+    .theme-toggle.notif-btn {
+        margin-inline-start: 0;
+    }
+}

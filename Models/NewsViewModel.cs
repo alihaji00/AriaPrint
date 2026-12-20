@@ -1,7 +1,5 @@
-﻿using AriaPrint.DataAccess;
-using AriaPrint.Entities;
+﻿using AriaPrint.Entities;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace AriaPrint.Models
 {
