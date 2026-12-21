@@ -292,6 +292,16 @@
     font-size: 13.5px;
 }
 
+
+/* زنگوله اعلان*/
+.theme-toggle.notif-btn {
+    margin-inline-start: calc(10px - clamp(16px, 2.4vw, 32px));
+}
+.theme-toggle.notif-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
 /*/-----------------------responsive-----------------/*/
 
 @media (max-width: 1030px) {
@@ -314,14 +324,7 @@
     }
 }
 
-/* bell button: reuses .theme-toggle look, only tightens spacing next to the sun */
-.theme-toggle.notif-btn {
-    margin-inline-start: calc(10px - clamp(16px, 2.4vw, 32px));
-}
-
 @media (max-width: 780px) {
-    /* the sun already pushes the actions to the edge with margin-inline-start:auto;
-       the bell must not add a second auto margin */
     .theme-toggle.notif-btn {
         margin-inline-start: 0;
     }
