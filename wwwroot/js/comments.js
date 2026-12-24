@@ -82,12 +82,10 @@
             box.innerHTML =
                 '<form method="post" action="/Answers/Answers" class="qa-reply-form qa-reply-box">' +
                 '<input type="hidden" name="__RequestVerificationToken" value="' + tokenValue + '">' +
-                '<input type="hidden" name="AnswerId" value="' + commentId + '">' +
+                '<input type="hidden" name="CommentId" value="' + commentId + '">' +
                 '<input name="Text" type="text" class="qa-input qa-reply-input" placeholder="پاسخ خود را بنویسید...">' +
                 '<button type="submit" class="qa-reply-send">ارسال</button>' +
                 '</form>';
-
-
 
             btn.insertAdjacentElement("afterend", box);
 

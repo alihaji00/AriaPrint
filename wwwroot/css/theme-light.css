@@ -290,8 +290,8 @@ html.light-theme {
     }
 
     /* the redesigned home page uses flat eyebrows (no pill): back to burnt on cream/butter */
-    html.light-theme .home-page .eyebrow,
-    html.light-theme .home-page .eyebrow.on-dark {
+    html.light-theme .eyebrow,
+    html.light-theme .eyebrow.on-dark {
         background: none;
         border: 0;
         color: var(--lt-burnt);
@@ -724,7 +724,7 @@ html.light-theme .badge-new {
     box-shadow: none;
 }
 
-html.light-theme .home-page .news-card .badge-new {
+html.light-theme .news-card .badge-new {
     box-shadow: none;
 }
 

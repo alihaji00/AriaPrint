@@ -46,18 +46,19 @@
 
             @foreach (var item in Top3Comments)
             {
-                <article class="qa-item">
-
-                    <partial name="_Comment" model="item"></partial>
+                <article class="qa-item" id="comment-@item.CommentId">
 
                     @{
                         int id = item.CommentId;
-                        var answer = Model.AnswersList.FirstOrDefault(a => a.AnswerId == id);
+                        var answer = Model.AnswersList.FirstOrDefault(a => a.CommentId == id);
+                        var vd = new ViewDataDictionary(ViewData) { ["Answered"] = answer != null };
                     }
+
+                    <partial name="_Comment" model="item" view-data="vd" />
 
                     @if (answer != null)
                     {
-                        <partial name="_Answer" model="answer"></partial>
+                        <partial name="_Answer" model="answer" view-data="vd" />
                     }
 
                 </article>
@@ -73,12 +74,13 @@
                 {
                     <article class="qa-item qa-item-hidden">
 
-                        <partial name="_Comment" model="item"></partial>
-
                         @{
                             int id = item.CommentId;
-                            var answer = Model.AnswersList.FirstOrDefault(a => a.AnswerId == id);
+                            var answer = Model.AnswersList.FirstOrDefault(a => a.CommentId == id);
+                            var vd = new ViewDataDictionary(ViewData) { ["Answered"] = answer != null };
                         }
+
+                        <partial name="_Comment" model="item"></partial>
 
                         @if (answer != null)
                         {

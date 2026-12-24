@@ -36,7 +36,7 @@ namespace AriaPrint.Controllers
                 CommentsList = comments,
                 NewComment = new Comment { NewsId = id },
                 AnswersList = answers,
-                NewAnswer = new Answer { AnswerId = 0, Text = "" }
+                NewAnswer = new Answer { CommentId = 0, Text = "" }
             };
 
             return View(Model);

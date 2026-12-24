@@ -1,5 +1,4 @@
 ﻿@using AriaPrint.Entities
-@using AriaPrint.Entities
 @using AriaPrint.Models
 @using Common.Extensions
 @model Comment
@@ -46,7 +45,8 @@
 <p class="qa-question">@Model.Text</p>
 
 <div class="qa-actions-row">
-    @if (User.IsInRole("Admin"))
+
+    @if ((User.IsInRole("Admin") || User.IsInRole("Moderator")) && ViewData["Answered"] is not true)
     {
         <button class="qa-reply-btn" type="button" data-question-id="@Model.CommentId">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
