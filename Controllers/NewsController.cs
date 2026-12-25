@@ -2,7 +2,6 @@
 using AriaPrint.Models;
 using AriaPrint.Entities;
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -10,9 +9,15 @@ namespace AriaPrint.Controllers
 {
     public class NewsController : Controller
     {
-        private readonly CommentsRepository _commentService = new CommentsRepository();
-        private readonly AnswersRepository _answerService = new AnswersRepository();
-        private readonly NewsRepository _newsService = new NewsRepository();
+        private readonly NewsRepository _newsService;
+        private readonly CommentsRepository _commentService;
+        private readonly AnswersRepository _answerService;
+        public NewsController(NewsRepository newsService, CommentsRepository commentService, AnswersRepository answerService)
+        {
+            _newsService = newsService;
+            _commentService = commentService;
+            _answerService = answerService;
+        }
 
         [Route("News/{id}")]
         public async Task<IActionResult> News(int id)

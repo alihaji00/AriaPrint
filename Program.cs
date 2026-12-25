@@ -53,6 +53,11 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddScoped<ClassSQL>();
+builder.Services.AddScoped<NewsRepository>();
+builder.Services.AddScoped<CommentsRepository>();
+builder.Services.AddScoped<AnswersRepository>();
+builder.Services.AddScoped<HomePageService>();
 builder.Services.AddSingleton<PasswordService>();
 builder.Services.AddScoped<UserRepository>();
 

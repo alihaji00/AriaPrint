@@ -9,11 +9,13 @@ namespace AriaPrint.DataAccess
 {
     public class NewsRepository
     {
+        private readonly ClassSQL db;
+        public NewsRepository(ClassSQL db) { this.db = db; }
+
         public async Task<List<News>> GetNewsAsync()
         {
             var NewsList = new List<News>();
 
-            var db = new ClassSQL();
             var Result = await db.SelectAsync<News>(@"
         SELECT TOP (1000) [Id] ,[Content] ,[IsNew] ,[PictureUrl] ,[Summary]
         ,[PageUrl] ,[Title] ,[Category] ,[Author] ,[ReleaseDate]

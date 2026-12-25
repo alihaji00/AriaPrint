@@ -11,8 +11,15 @@ namespace AriaPrint.Controllers
 {
     public class AnswersController : Controller
     {
-        private readonly CommentsRepository _commentService = new CommentsRepository();
-        private readonly AnswersRepository _answerService = new AnswersRepository();
+        private readonly NewsRepository _newsService;
+        private readonly CommentsRepository _commentService;
+        private readonly AnswersRepository _answerService;
+        public AnswersController(NewsRepository newsService, CommentsRepository commentService, AnswersRepository answerService)
+        {
+            _newsService = newsService;
+            _commentService = commentService;
+            _answerService = answerService;
+        }
 
         [Authorize(Roles = "Admin,Moderator")]
         [HttpPost]

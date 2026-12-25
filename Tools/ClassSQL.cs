@@ -26,13 +26,8 @@ public class ClassSQL
         connString = conection_str;
     }
 
-    public ClassSQL()
+    public ClassSQL(IConfiguration config)
     {
-        IConfiguration config = new ConfigurationBuilder()
-            .SetBasePath(AppContext.BaseDirectory)
-            .AddJsonFile("appsettings.json", optional: false)
-            .Build();
-
         connString = config.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
     }

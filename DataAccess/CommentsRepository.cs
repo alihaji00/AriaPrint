@@ -9,7 +9,9 @@ namespace AriaPrint.DataAccess
 {
     public class CommentsRepository
     {
-        ClassSQL db = new();
+        private readonly ClassSQL db;
+        public CommentsRepository(ClassSQL db) { this.db = db; }
+
         public async Task<List<Comment>> GetCommentsAsync(int newsId)
         {
             var Result = await db.SelectAsync<Comment>(@"

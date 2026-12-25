@@ -12,6 +12,9 @@ namespace AriaPrint.DataAccess
     {
         private readonly string _connectionString;
 
+        private readonly ClassSQL db;
+        public UserRepository(ClassSQL db) { this.db = db; }
+
         public UserRepository(IConfiguration config)
         {
             _connectionString = config.GetConnectionString("DefaultConnection");
