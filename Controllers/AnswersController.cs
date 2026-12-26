@@ -11,12 +11,10 @@ namespace AriaPrint.Controllers
 {
     public class AnswersController : Controller
     {
-        private readonly NewsRepository _newsService;
         private readonly CommentsRepository _commentService;
         private readonly AnswersRepository _answerService;
-        public AnswersController(NewsRepository newsService, CommentsRepository commentService, AnswersRepository answerService)
+        public AnswersController(CommentsRepository commentService, AnswersRepository answerService)
         {
-            _newsService = newsService;
             _commentService = commentService;
             _answerService = answerService;
         }

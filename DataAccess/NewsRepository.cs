@@ -34,7 +34,6 @@ namespace AriaPrint.DataAccess
 
         public async Task<News?> GetNewsByIdAsync(int id)
         {
-            var db = new ClassSQL();
             return await db.SelectOneAsync<News>(@"
         SELECT [Id], [Content], [IsNew], [PictureUrl], [Summary], [PageUrl],
         [Title], [Category], [Author], [ReleaseDate],
@@ -49,7 +48,6 @@ namespace AriaPrint.DataAccess
 
         public async Task<List<News>> GetLatestNewsAsync(int count, int excludeId)
         {
-            var db = new ClassSQL();
             var result = await db.SelectAsync<News>(@"
         SELECT TOP (@Count) [Id], [PictureUrl], [Category], [Title], [ReleaseDate]
         FROM [AriaPrintDB].[dbo].[NewsTbl]

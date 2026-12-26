@@ -8,16 +8,17 @@ namespace AriaPrint.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        public readonly HomePageService _homePageService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, HomePageService homePageService)
         {
             _logger = logger;
+            _homePageService = homePageService;
         }
 
         public async Task<IActionResult> Index()
         {
-            HomePageService SetModelViewModel = new();
-            var Model = await SetModelViewModel.GetAllLists();
+            var Model = await _homePageService.GetAllLists();
             return View(Model);
         }
     }

@@ -11,13 +11,14 @@ namespace AriaPrint.DataAccess
     public class UserRepository
     {
         private readonly string _connectionString;
+        private readonly ClassSQL db; 
+        
+        // TODO: متدها با db ساده بشن
 
-        private readonly ClassSQL db;
-        public UserRepository(ClassSQL db) { this.db = db; }
-
-        public UserRepository(IConfiguration config)
+        public UserRepository(IConfiguration config, ClassSQL db)
         {
             _connectionString = config.GetConnectionString("DefaultConnection");
+            this.db = db; 
         }
 
         private SqlConnection Connection => new SqlConnection(_connectionString);

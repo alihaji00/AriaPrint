@@ -31,6 +31,9 @@ public class ClassSQL
         connString = config.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
     }
+    public ClassSQL()
+    {
+    }
 
     private SqlConnection GetSqlConnection()
     {

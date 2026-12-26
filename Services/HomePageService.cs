@@ -11,6 +11,11 @@ namespace AriaPrint.Services
 {
     public class HomePageService
     {
+        private readonly NewsRepository _newsService;
+        public HomePageService(NewsRepository newsService)
+        {
+            _newsService = newsService;
+        }
         public async Task<IndexViewModel> GetAllLists()
         {
             var viewModel = new IndexViewModel
@@ -24,9 +29,7 @@ namespace AriaPrint.Services
 
         private async Task<List<News>> GetNewsListAsync()
         {
-            var News = new NewsRepository();
-            var NewsList = await News.GetNewsAsync();
-            return NewsList;
+            return await _newsService.GetNewsAsync();
         }
 
         private List<ServicesCard> GetServicesList()
