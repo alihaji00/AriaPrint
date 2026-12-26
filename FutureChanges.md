@@ -9,6 +9,12 @@
 ### امنیت
 - [ ] **sanitize سمت سرور برای محتوای خبر** (قبل از نوشتن بک‌اند پنل ادمین): با `HtmlSanitizer` روی `Content` قبل از ذخیره. تا آن موقع `Html.Raw` استفاده نشود.
 - [ ] **Lockout روی حساب کاربری** (اختیاری): ستون‌های `FailedLoginCount` و `LockoutEnd` توی `UsersTbl`.
+- [ ] **فشرده‌سازی پاسخ‌ها (Response Compression).**
+  - **هدف:** کم کردن حجم CSS و JS (`site.css` حدود ۱۱۹ KB، `theme-light.css` حدود ۵۴ KB) و سریع‌تر شدن سایت.
+  - **راه پیشنهادی:** فشرده‌سازی فایل‌های ثابت توی IIS یا Nginx (موقع Deploy). ساده‌ترین و بی‌ریسک‌ترین راهه.
+  - **راه دیگه:** `AddResponseCompression()` و `UseResponseCompression()` توی `Program.cs`، **قبل از** `UseStaticFiles()`. به‌صورت پیش‌فرض HTTPS رو فشرده نمی‌کنه، پس برای سایت واقعی باید `options.EnableForHttps = true` بشه.
+  - **ریسک BREACH:** با `EnableForHttps` ممکنه صفحه‌های HTML حاوی داده‌ی حساس یا توکن (پروفایل، پنل ادمین، فرم‌ها با AntiForgery) آسیب‌پذیر بشن. برای حل: فقط فایل‌های ثابت فشرده بشن، با `options.MimeTypes = new[] { "text/css", "application/javascript", "image/svg+xml" }`، تا HTML صفحه‌ها فشرده نشه.
+  - **تست:** F12 ← Network ← یه فایل CSS ← Response Headers، که `Content-Encoding` باید `br` یا `gzip` باشه.
 
 ### قابلیت‌ها
 - [ ] **«مرا به خاطر بسپار»**: `LoginViewModel.RememberMe`، `SignInUserAsync(user, rememberMe)`، و `ExpireTimeSpan` کوتاه‌تر برای حالت بدون تیک (`Login.cshtml` خط ۱۰۷، `AccountController.cs` خط ۱۲۷).

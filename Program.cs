@@ -59,6 +59,8 @@ builder.Services.AddScoped<HomePageService>();
 builder.Services.AddSingleton<PasswordService>();
 builder.Services.AddScoped<UserRepository>();
 
+builder.Services.AddResponseCompression();
+
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
@@ -120,6 +122,8 @@ app.UseStatusCodePages(async ctx =>
     if (ctx.HttpContext.Request.Headers.Accept.ToString().Contains("text/html"))
         await ErrorPage.WriteAsync(ctx.HttpContext, ctx.HttpContext.Response.StatusCode);
 });
+
+app.UseResponseCompression();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
