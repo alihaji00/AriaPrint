@@ -22,12 +22,12 @@ namespace AriaPrint.Controllers
         [Route("News/{id}")]
         public async Task<IActionResult> News(int id)
         {
-            var News = await _newsService.GetNewsByIdAsync(id);
-            if (News == null)
+            var newsItem = await _newsService.GetNewsByIdAsync(id);
+            if (newsItem == null)
             {
                 return NotFound();
             }
-            var modelItem = new NewsViewModel(News)
+            var modelItem = new NewsViewModel(newsItem)
             {
                 LatestNews = await _newsService.GetLatestNewsAsync(20, id)
             };
