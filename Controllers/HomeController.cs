@@ -18,8 +18,8 @@ namespace AriaPrint.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var Model = await _homePageService.GetAllLists();
-            return View(Model);
+            var modelItem = await _homePageService.GetAllLists();
+            return View(modelItem);
         }
     }
 }

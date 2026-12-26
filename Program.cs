@@ -1,5 +1,4 @@
 ﻿using AriaPrint.DataAccess;
-using AriaPrint.Entities;
 using AriaPrint.Services;
 using AriaPrint.Tools;
 using Microsoft.AspNetCore.Authentication;
@@ -10,7 +9,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
 using System;
 using System.IO;
 using System.Security.Claims;

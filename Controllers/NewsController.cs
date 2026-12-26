@@ -1,6 +1,6 @@
 ﻿using AriaPrint.DataAccess;
-using AriaPrint.Models;
 using AriaPrint.Entities;
+using AriaPrint.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 using System.Threading.Tasks;
@@ -23,18 +23,18 @@ namespace AriaPrint.Controllers
         public async Task<IActionResult> News(int id)
         {
             var News = await _newsService.GetNewsByIdAsync(id);
-            if (News==null)
+            if (News == null)
             {
                 return NotFound();
             }
-            var Model = new NewsViewModel(News)
+            var modelItem = new NewsViewModel(News)
             {
                 LatestNews = await _newsService.GetLatestNewsAsync(20, id)
             };
 
             var comments = await _commentService.GetCommentsAsync(id);
             var answers = await _answerService.GetAnswersByCommentsAsync(comments.Select(C => C.CommentId));
-            
+
 
             ViewData["CommentsModel"] = new CommentsViewModel
             {
@@ -44,18 +44,18 @@ namespace AriaPrint.Controllers
                 NewAnswer = new Answer { CommentId = 0, Text = "" }
             };
 
-            return View(Model);
+            return View(modelItem);
         }
 
         [Route("AllNews")]
         public async Task<IActionResult> AllNews()
         {
-            var NewsList = await _newsService.GetNewsAsync();
-            var Model = new AllNewsViewModel
+            var listOfNews = await _newsService.GetNewsAsync();
+            var modelItem = new AllNewsViewModel
             {
-                News = NewsList
+                News = listOfNews
             };
-            return View(Model);
+            return View(modelItem);
         }
     }
 }

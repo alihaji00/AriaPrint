@@ -1,6 +1,4 @@
 ﻿using AriaPrint.Entities;
-using AriaPrint.Models;
-using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,7 +12,7 @@ namespace AriaPrint.DataAccess
 
         public async Task<List<News>> GetNewsAsync()
         {
-            var NewsList = new List<News>();
+            var listOfNews = new List<News>();
 
             var Result = await db.SelectAsync<News>(@"
         SELECT TOP (1000) [Id] ,[Content] ,[IsNew] ,[PictureUrl] ,[Summary]
@@ -26,10 +24,10 @@ namespace AriaPrint.DataAccess
 
             foreach (var item in Result)
             {
-                NewsList.Add(item);
+                listOfNews.Add(item);
             }
 
-            return NewsList;
+            return listOfNews;
         }
 
         public async Task<News?> GetNewsByIdAsync(int id)

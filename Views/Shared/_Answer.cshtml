@@ -1,7 +1,4 @@
-﻿@using AriaPrint.Entities
-@using AriaPrint.Entities
-@using AriaPrint.Models
-@using Common.Extensions
+﻿@using Common.Extensions
 @model Answer
 
 <div class="qa-answer">
@@ -18,8 +15,8 @@
             <span class="qa-answer-name">پشتیبانی کافینت آریا</span>
 
             @{
-                var Date = Model.Date.FromPersianDateTimeNumberToDateTime();
-                string DateFormated = Date.ToPersianDateTimeString();
+                var dateItem = Model.Date.FromPersianDateTimeNumberToDateTime();
+                string DateFormated = dateItem.ToPersianDateTimeString();
             }
             <span class="qa-time">@DateFormated</span>
         </div>

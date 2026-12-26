@@ -1,11 +1,8 @@
-﻿using AriaPrint.Controllers;
-using AriaPrint.Models;
+﻿using AriaPrint.DataAccess;
 using AriaPrint.Entities;
-using System;
+using AriaPrint.Models;
 using System.Collections.Generic;
-using System.Runtime.Intrinsics.X86;
 using System.Threading.Tasks;
-using AriaPrint.DataAccess;
 
 namespace AriaPrint.Services
 {

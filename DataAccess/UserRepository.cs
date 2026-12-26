@@ -1,9 +1,8 @@
 ﻿#nullable enable
 using AriaPrint.Entities;
 using Dapper;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Data.SqlClient;
-using System.Security.Cryptography.X509Certificates;
+using Microsoft.Extensions.Configuration;
 using System.Threading.Tasks;
 
 namespace AriaPrint.DataAccess
@@ -11,14 +10,14 @@ namespace AriaPrint.DataAccess
     public class UserRepository
     {
         private readonly string _connectionString;
-        private readonly ClassSQL db; 
-        
+        private readonly ClassSQL db;
+
         // TODO: متدها با db ساده بشن
 
         public UserRepository(IConfiguration config, ClassSQL db)
         {
             _connectionString = config.GetConnectionString("DefaultConnection");
-            this.db = db; 
+            this.db = db;
         }
 
         private SqlConnection Connection => new SqlConnection(_connectionString);

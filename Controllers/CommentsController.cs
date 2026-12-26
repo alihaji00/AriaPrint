@@ -1,6 +1,6 @@
 ﻿using AriaPrint.DataAccess;
-using AriaPrint.Models;
 using AriaPrint.Entities;
+using AriaPrint.Models;
 using Common.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -31,7 +31,7 @@ namespace AriaPrint.Controllers
                 NewsId = input.NewsId,
                 Text = input.Text,
                 FullName = $"{User.FindFirst(ClaimTypes.GivenName)?.Value} {User.FindFirst(ClaimTypes.Surname)?.Value}".Trim(),
-                PhoneNumber =long.Parse(User.FindFirst(ClaimTypes.MobilePhone)!.Value),
+                PhoneNumber = long.Parse(User.FindFirst(ClaimTypes.MobilePhone)!.Value),
             };
 
             string ip = Request.GetClientIpAddress();
@@ -61,4 +61,4 @@ namespace AriaPrint.Controllers
 
         //ToDo: public IActionResult ToggleLike(){}
     }
-}   
+}

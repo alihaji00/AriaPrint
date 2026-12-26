@@ -16,7 +16,7 @@ namespace AriaPrint.Entities
         public string Title { get; set; }
         public string Category { get; set; }
         public string Author { get; set; } = "کافینت آریا";
-        public string ReleaseDate{ get; set; }
+        public string ReleaseDate { get; set; }
         // news page right bar
         public string deadline { get; set; }
         public string DocumentsJson { get; set; }
@@ -62,6 +62,5 @@ namespace AriaPrint.Entities
                 return $"{year}/{month}/{day}";
             }
         }
-
     }
 }
