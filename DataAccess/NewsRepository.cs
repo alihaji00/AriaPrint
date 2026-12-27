@@ -14,7 +14,7 @@ namespace AriaPrint.DataAccess
         {
             var listOfNews = new List<News>();
 
-            var Result = await db.SelectAsync<News>(@"
+            var result = await db.SelectAsync<News>(@"
         SELECT TOP (1000) [Id] ,[Content] ,[IsNew] ,[PictureUrl] ,[Summary]
         ,[PageUrl] ,[Title] ,[Category] ,[Author] ,[ReleaseDate]
         ,[Documents] AS DocumentsJson
@@ -22,7 +22,7 @@ namespace AriaPrint.DataAccess
         ,[deadline]
         FROM [AriaPrintDB].[dbo].[NewsTbl]");
 
-            foreach (var item in Result)
+            foreach (var item in result)
             {
                 listOfNews.Add(item);
             }

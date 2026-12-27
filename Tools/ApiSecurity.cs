@@ -18,7 +18,12 @@ namespace ApiSecurity
     public sealed class ApiKeyAuthorizeAttribute : Attribute, IAuthorizationFilter
     {
         public const string HeaderName = "X-Api-Key";
+        private readonly ClassSQL _sql;
 
+        public ApiKeyAuthorizeAttribute(ClassSQL sql)
+        {
+            _sql = sql;
+        }
 
         public void OnAuthorization(AuthorizationFilterContext context)
         {
@@ -47,14 +52,12 @@ namespace ApiSecurity
 
             if (apiKey.Length == 36)
             {
-                ClassSQL sql = new();
-
                 var query = @"
                     SELECT *
                     FROM [dbo].[ApiPersonsTbl]
                     WHERE apiKey = @ApiKey";
 
-                var result = sql.SelectOneAsync(query, new { ApiKey = apiKey }).Result;
+                var result = _sql.SelectOneAsync(query, new { ApiKey = apiKey }).Result;
 
                 if (result != null)
                 {

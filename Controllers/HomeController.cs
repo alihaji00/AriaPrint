@@ -8,7 +8,7 @@ namespace AriaPrint.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
-        public readonly HomePageService _homePageService;
+        private readonly HomePageService _homePageService;
 
         public HomeController(ILogger<HomeController> logger, HomePageService homePageService)
         {

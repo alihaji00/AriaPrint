@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 using System;
 using System.IO;
 using System.Security.Claims;
@@ -59,7 +60,11 @@ builder.Services.AddScoped<HomePageService>();
 builder.Services.AddSingleton<PasswordService>();
 builder.Services.AddScoped<UserRepository>();
 
-builder.Services.AddResponseCompression();
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.MimeTypes = new[] { "text/css", "text/javascript", "application/javascript", "image/svg+xml" };
+});
 
 builder.Services.AddControllersWithViews(options =>
 {
