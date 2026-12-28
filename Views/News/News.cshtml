@@ -2,6 +2,10 @@
 @using System.Linq
 @using AriaPrint.DataAccess
 @model NewsViewModel
+@{
+    ViewData["Title"] = Model.NewsPage.Title + " | کافینت آریا";
+    ViewData["Description"] = Model.NewsPage.Summary;
+}
 
 @if (Model.NewsPage == null)
 {

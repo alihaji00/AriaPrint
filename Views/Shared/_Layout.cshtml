@@ -6,7 +6,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>کافینت آریا | همیشه یک قدم جلوتر از شما</title>
+    <title>@(ViewData["Title"] ?? "کافینت آریا | همیشه یک قدم جلوتر از شما")</title>
+    <meta name="description" content="@(ViewData["Description"] ?? "خدمات اینترنتی، ثبت‌نام، پرداخت قبوض و اخبار دانشجویی")">
+    <meta property="og:title" content="@(ViewData["Title"] ?? "کافینت آریا")">
+    <meta property="og:image" content="@($"{Context.Request.Scheme}://{Context.Request.Host}/og-default.png")">
+    @if (ViewData["OgImage"] != null)
+    {
+        <meta property="og:image" content="@ViewData["OgImage"]">
+    }
+
     @* <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> *@
@@ -34,7 +42,7 @@
     </script>
 </head>
 
-<body class="@(isHome? "home-page" : "")">
+<body class="@(isHome ? "home-page" : "")">
     <header class="site-header">
         <partial name="_SvgSprite"></partial>
         <div class="container header-inner">
@@ -211,9 +219,9 @@
                                     fill: none;
                                     @* stroke: gold;
                                 stroke-width: 1.4; *@
-                                        stroke-linecap: round;
+                                            stroke-linecap: round;
                                     @* opacity: 0; *@
-                                        transform-origin: center bottom;
+                                            transform-origin: center bottom;
                                     animation: steam-rise 2.2s ease-in-out infinite;
                                 }
 
@@ -249,7 +257,7 @@
                                     fill: none;
                                     @* stroke: gold;
                                 stroke-width: 1.4; *@
-                                        stroke-linecap: round;
+                                            stroke-linecap: round;
                                     stroke-linejoin: round;
                                 }
                             </style>
