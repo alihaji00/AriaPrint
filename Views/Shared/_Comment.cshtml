@@ -14,10 +14,10 @@
 
         @{
             var dateItem = Model.Date.FromPersianDateTimeNumberToDateTime();
-            string dateFormated = dateItem.ToPersianDateTimeString();
+            string formattedDate = dateItem.ToPersianDateTimeString();
         }
 
-        <span class="qa-time">@dateFormated</span>
+        <span class="qa-time">@formattedDate</span>
     </div>
 
     @* Delete button — UI only. Wire to backend later. *@
