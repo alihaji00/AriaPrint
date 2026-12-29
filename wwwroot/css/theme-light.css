@@ -1796,6 +1796,11 @@ html.light-theme .req-lightbox-stage iframe {
     background: var(--lt-milk);
 }
 
+html.light-theme .skip-link {
+    background: var(--lt-honey);
+    border-color: var(--lt-line-strong);
+    color: var(--lt-ink);
+}
 
 /* -------------------------------------------------------------------------
    16. MOTION

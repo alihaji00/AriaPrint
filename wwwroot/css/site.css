@@ -5483,3 +5483,26 @@ section {
         flex-shrink: 0;
         color: inherit;
     }
+
+.skip-link {
+    position: fixed;
+    top: 92px;
+    right: clamp(10px, 2vw, 22px);
+    z-index: 9999;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background: rgba(10, 18, 56, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--text-primary);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-30px);
+    pointer-events: none;
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+    .skip-link:focus {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }}
