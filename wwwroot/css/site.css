@@ -1349,7 +1349,7 @@ section {
         flex-shrink: 0;
     }
 
-.feature-text h4 {
+.feature-text h3 {
     font-size: 15px;
     font-weight: 800;
     color: var(--text-primary);
@@ -5506,3 +5506,12 @@ section {
         transform: translateY(0);
         pointer-events: auto;
     }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

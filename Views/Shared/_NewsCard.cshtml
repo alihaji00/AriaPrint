@@ -21,6 +21,7 @@
         <p class="news-card-excerpt">@Model.Summary</p>
         <a asp-controller="News" asp-action="News" asp-route-id="@Model.Id" class="read-more">
             <span>بیشتر بخوانید</span>
+            <span class="sr-only">: @Model.Title</span>
             <svg class="icon-sm">
                 <use href="#i-chevron-left"></use>
             </svg>
