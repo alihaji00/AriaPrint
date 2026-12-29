@@ -7,13 +7,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@(ViewData["Title"] ?? "کافینت آریا | همیشه یک قدم جلوتر از شما")</title>
-    <meta name="description" content="@(ViewData["Description"] ?? "خدمات اینترنتی، ثبت‌نام، پرداخت قبوض و اخبار دانشجویی")">
+    <meta name="description" content="@(ViewData["Description"] ?? "خدمات اینترنتی، ثبت‌نام، پرداخت قبوض و ...")">
     <meta property="og:title" content="@(ViewData["Title"] ?? "کافینت آریا")">
-    <meta property="og:image" content="@($"{Context.Request.Scheme}://{Context.Request.Host}/og-default.png")">
-    @if (ViewData["OgImage"] != null)
-    {
-        <meta property="og:image" content="@ViewData["OgImage"]">
-    }
+    <meta property="og:description" content="@(ViewData["Description"] ?? "خدمات اینترنتی، ثبت‌نام، پرداخت قبوض و ...")">
+    <meta property="og:image" content="@($"{Context.Request.Scheme}://{Context.Request.Host}/og-default.jpg")">
 
     @* <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
