@@ -303,7 +303,7 @@
 
         // Password strength meter (register form)
         const strength = root.querySelector('[data-strength]');
-        const passwordInput = root.querySelector('input[name="Password"][type="password"]');
+        const passwordInput = root.querySelector('[data-form="register"] input[name="Password"]');
         const bars = strength ? strength.querySelectorAll('.auth-strength-bar') : [];
         const strengthText = strength ? strength.querySelector('.auth-strength-text') : null;
         if (passwordInput && bars.length) {
