@@ -11,7 +11,6 @@
 - [ ] **Lockout روی حساب کاربری** (اختیاری): ستون‌های `FailedLoginCount` و `LockoutEnd` توی `UsersTbl`.
  
 ### قابلیت‌ها
-- [ ] **«مرا به خاطر بسپار»**: `LoginViewModel.RememberMe`، `SignInUserAsync(user, rememberMe)`، و `ExpireTimeSpan` کوتاه‌تر برای حالت بدون تیک (`Login.cshtml` خط ۱۰۷، `AccountController.cs` خط ۱۲۷).
 - [ ] **فیلتر و جستجو توی «همه اخبار»**: دسته (پیام نور، آزاد، ...) و جستجوی متنی (مثلاً «استخدامی بانک سینا»). توی SQL و پارامتریک نوشته بشه، نه توی حافظه. (`AllNews.cshtml`، `NewsController.AllNews()`، `NewsRepository.GetNewsAsync()`)
 
 - [ ] **صفحه‌ی «همه خدمات» (۵۰+ کارت) با دکمه‌ی «ثبت درخواست» روی هر کارت.**
@@ -40,11 +39,6 @@
     5. **تایید کامنت:** الان توی پروژه سیستم تایید نیست (همه‌ی کامنت‌ها فوراً منتشر می‌شن). اگه بعداً اضافه شد، هر ویرایش باید وضعیت رو دوباره به «در انتظار تایید» برگردونه.
 
 ### پاکسازی
-- [ ] **حذف کدِ کامنت‌شده و کامنت‌های اضافی از کل پروژه.**
-  - فقط کدِ کامنت‌شده و کامنت‌های بی‌ارزش حذف بشن. کامنت‌هایی که «چرا» رو توضیح می‌دن یا `TODO` هستن بمونن.
-  - جاهای شناخته‌شده: `AnswersController.cs` و `CommentsController.cs` (بلاک‌های `//UseLess Action:` و GET های کامنت‌شده).
-  - جستجو: `Ctrl + Shift + F` با عبارت‌های `//` به‌همراه `public`، `var`، `return`، `[Http` و برای View ها `@*`.
-
 - [ ] **ساده‌سازی `UserRepository` با `ClassSQL`:** الان با Dapper و اتصال خودش کار می‌کنه و `db` فقط تزریق شده.
   - `GetByPhoneNumberAsync` و `GetByIdAsync` با `db.SelectOneAsync<AppUser>`، و `UpdatePasswordAsync` با `db.UpdateDynamicAsync`.
   - `CreateAsync` شناسه‌ی کاربر جدید رو لازم داره (`AccountController` خط ۵۸)، پس اول به `ClassSQL` متد `ExecuteScalarAsync<T>` اضافه بشه (`InsertDynamicAsync` فقط تعداد ردیف رو برمی‌گردونه، نه شناسه).

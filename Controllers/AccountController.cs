@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using System;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -64,8 +65,6 @@ namespace AriaPrint.Controllers
         [HttpGet]
         public IActionResult Login() => View();
 
-        // TODO(deploy) قبل از deploy UseForwardedHeaders رو با KnownProxies تنظیم کن 
-
         // TODO(deploy): GetClientIpAddress (Tools/Extensions.cs) به هدرهای قابل جعل اعتماد می‌کنه.
         // بعد از تنظیم ForwardedHeaders، از Connection.RemoteIpAddress استفاده کن.
 
@@ -91,7 +90,7 @@ namespace AriaPrint.Controllers
                 return View(model);
             }
 
-            await SignInUserAsync(user);
+            await SignInUserAsync(user, model.RememberMe);
             return RedirectToAction("Index", "Home");
         }
 
@@ -114,7 +113,7 @@ namespace AriaPrint.Controllers
         [HttpGet]
         public IActionResult AccessDenied() => StatusCode(403);
 
-        private async Task SignInUserAsync(AppUser user)
+        private async Task SignInUserAsync(AppUser user, bool rememberMe = false)
         {
             var claims = new List<Claim>
             {
@@ -130,12 +129,14 @@ namespace AriaPrint.Controllers
             var identity = new ClaimsIdentity(claims, scheme);
             var principal = new ClaimsPrincipal(identity);
 
-            // TODO: RememberMe رو به سرور وصل کن.
-
             await HttpContext.SignInAsync(
                 scheme,
                 principal,
-                new AuthenticationProperties { IsPersistent = false }
+                new AuthenticationProperties
+                {
+                    IsPersistent = rememberMe,
+                    ExpiresUtc = rememberMe ? null : DateTimeOffset.UtcNow.AddHours(12)
+                }
             );
         }
     }
