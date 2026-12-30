@@ -52,7 +52,7 @@ namespace AriaPrint.Controllers
 
             if (!isMod && comment.PhoneNumber != myPhone)
             {
-                return StatusCode(403); //You Cant delete comment from others Unless your an admin
+                return StatusCode(403); //نمیتونی کامنت بقیه رو پاک کنی مگه اینکه ادمین باشی
             }
 
             await _commentService.DeleteCommentAsync(commentId);

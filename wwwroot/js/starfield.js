@@ -157,15 +157,6 @@
         seed();
         rafId = requestAnimationFrame(frame);
 
-        //var resizeTimer;
-        //window.addEventListener('resize', function () {
-        //    clearTimeout(resizeTimer);
-        //    resizeTimer = setTimeout(function () {
-        //        resize();
-        //        seed();
-        //    }, 150);
-        //});
-
         var resizeTimer;
         function scheduleResize() {
             clearTimeout(resizeTimer);
