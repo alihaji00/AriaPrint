@@ -3603,13 +3603,6 @@ section {
         cursor: pointer;
     }
 
-    .auth-remember.is-disabled,
-    .auth-remember.is-disabled input,
-    .auth-remember.is-disabled span {
-        opacity: .5;
-        cursor: not-allowed;
-    }
-
 .auth-link {
     background: none;
     border: none;
