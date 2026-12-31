@@ -224,25 +224,30 @@
                             <p>برای حفظ امنیت حساب، رمز عبور قوی انتخاب کنید و مرتباً آن را تغییر دهید.</p>
                         </div>
 
-                        <form class="profile-form">
+                        <form class="profile-form" method="post" asp-controller="Profile" asp-action="ChangePassword">
                             <div class="profile-field">
                                 <label>رمز عبور فعلی</label>
-                                <input type="password" class="profile-input" placeholder="رمز فعلی را وارد کنید" autocomplete="current-password">
+                                <input type="password" class="profile-input" name="CurrentPassword" placeholder="رمز فعلی را وارد کنید" autocomplete="current-password">
                             </div>
                             <div class="profile-row-2">
                                 <div class="profile-field">
                                     <label>رمز عبور جدید</label>
-                                    <input type="password" class="profile-input" placeholder="حداقل ۸ کاراکتر" autocomplete="new-password">
+                                    <input type="password" class="profile-input" name="NewPassword" placeholder="حداقل ۸ کاراکتر" autocomplete="new-password">
                                 </div>
                                 <div class="profile-field">
                                     <label>تکرار رمز جدید</label>
-                                    <input type="password" class="profile-input" placeholder="رمز جدید را دوباره وارد کنید" autocomplete="new-password">
+                                    <input type="password" class="profile-input" name="ConfirmPassword" placeholder="رمز جدید را دوباره وارد کنید" autocomplete="new-password">
                                 </div>
                             </div>
 
+                            @if (TempData["PasswordMessage"] is string msg)
+                            {
+                                <p class="profile-hint profile-hint--block">@msg</p>
+                            }
+
                             <div class="profile-form-actions">
-                                <button type="button" class="btn btn-solid" disabled>
-                                    <span>بروزرسانی رمز عبور (به‌زودی)</span>
+                                <button type="button" class="btn btn-solid" type="submit">
+                                    <span>بروزرسانی رمز عبور</span>
                                 </button>
                             </div>
                         </form>

@@ -44,5 +44,13 @@ namespace AriaPrint.DataAccess
                     SELECT CAST(SCOPE_IDENTITY() as int);";
             return await conn.ExecuteScalarAsync<int>(sql, user);
         }
+
+        public async Task UpdatePasswordAsync(int id, string passwordHash)
+        {
+            using var conn = Connection;
+            await conn.ExecuteAsync(
+                "UPDATE UsersTbl SET PasswordHash = @passwordHash WHERE Id = @id",
+                new { id, passwordHash });
+        }
     }
 }

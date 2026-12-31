@@ -1,13 +1,28 @@
-﻿using AriaPrint.Models;
+﻿using AriaPrint.DataAccess;
+using AriaPrint.Models;
+using AriaPrint.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Routing;
+using System.Linq;
+using System.Security.Claims;
+using System.Threading.Tasks;
 
 namespace AriaPrint.Controllers
 {
     [Authorize]
     public class ProfileController : Controller
     {
+        private readonly UserRepository _users;
+        private readonly PasswordService _password;
+
+        public ProfileController(UserRepository users, PasswordService password)
+        {
+            _users = users;
+            _password = password;
+        }
+
         [Route("/Profile")]
         public IActionResult Profile()
         {
@@ -30,6 +45,26 @@ namespace AriaPrint.Controllers
             };
 
             return View(ViewModel);
+        }
+
+        [HttpPost("/Profile/ChangePassword")]
+        [EnableRateLimiting("Login")]
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        {
+            var id = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+            var user = await _users.GetByIdAsync(id);
+
+            if (!ModelState.IsValid)
+                TempData["PasswordMessage"] = ModelState.Values.SelectMany(v => v.Errors).First().ErrorMessage;
+            else if (user == null || !_password.VerifyPassword(user.PasswordHash, model.CurrentPassword))
+                TempData["PasswordMessage"] = "رمز وارد شده با رمز فعلی مطابقت ندارد";
+            else
+            {
+                await _users.UpdatePasswordAsync(id, _password.HashPassword(model.NewPassword));
+                TempData["PasswordMessage"] = "رمز با موفقیت تغییر کرد";
+            }
+
+            return Redirect("/Profile?tab=security");
         }
     }
 }
