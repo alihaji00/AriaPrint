@@ -16,11 +16,10 @@
 
 - [ ] **صفحه‌ی «همه خدمات» (۵۰+ کارت) با دکمه‌ی «ثبت درخواست» روی هر کارت.**
   - دکمه کاربر لاگین‌شده رو به `/SubmitRequest?service=<Id>` ببره و همون خدمت از قبل انتخاب بشه.
-  - **الان:** فقط ۶ کارت توی کد هست (`Services/HomePageService.cs`)، `SubmitRequest` بدون `[Authorize]` و بدون ورودی ـه، گزینه‌های خدمت توی `submit-request.js` (خط ۴۴) نوشته شدن، و `Login` پارامتر `ReturnUrl` رو نادیده می‌گیره.
+  - **الان:** فقط ۶ کارت توی کد هست (`Services/HomePageService.cs`)، `SubmitRequest`   و بدون ورودی ـه، گزینه‌های خدمت توی `submit-request.js` خط ۴۴ نوشته شدن  .
   - **کارها:**
     1. جدول `ServicesTbl` + `ServicesRepository` (به‌جای لیست توی کد)
     2. صفحه‌ی `/Services` با فیلتر دسته‌بندی و جستجو
-    3. `[Authorize]` روی `SubmitRequest` + پشتیبانی `ReturnUrl` توی `Login` (با `Url.IsLocalUrl`)
     4. اکشن `SubmitRequest(int? service)`: اعتبارسنجی سمت سرور و انتخاب خودکار توی JS، گزینه‌ها از جدول
     5. لینک‌های «مشاهده همه خدمات» توی خانه و منو به `/Services`
  
