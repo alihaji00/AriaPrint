@@ -58,6 +58,7 @@ builder.Services.AddScoped<AnswersRepository>();
 builder.Services.AddScoped<HomePageService>();
 builder.Services.AddSingleton<PasswordService>();
 builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<UserSessionRepository>();
 
 builder.Services.AddResponseCompression(options =>
 {
