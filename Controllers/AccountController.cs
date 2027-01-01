@@ -70,7 +70,7 @@ namespace AriaPrint.Controllers
 
         [HttpPost]
         [EnableRateLimiting("Login")]
-        public async Task<IActionResult> Login(LoginViewModel model)
+        public async Task<IActionResult> Login(LoginViewModel model, string returnUrl)
         {
             if (!ModelState.IsValid)
             {
@@ -91,6 +91,11 @@ namespace AriaPrint.Controllers
             }
 
             await SignInUserAsync(user, model.RememberMe);
+
+            if (Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
+
             return RedirectToAction("Index", "Home");
         }
 

@@ -80,7 +80,7 @@
                 </div>
 
                 <!-- ===== LOGIN FORM ===== -->
-                <form asp-controller="Account" asp-action="Login" method="post" class="auth-form @(mode == "login" ? "is-active" : "")" data-form="login" id="loginForm" novalidate>
+                <form asp-controller="Account" asp-action="Login" method="post" class="auth-form @(mode == "login" ? "is-active" : "")" data-form="login" id="loginForm" novalidate asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]">
                     @Html.AntiForgeryToken()
                     <h3 class="auth-form-title">خوش آمدید</h3>
                     <p class="auth-form-sub">برای ادامه وارد حساب کاربری خود شوید.</p>

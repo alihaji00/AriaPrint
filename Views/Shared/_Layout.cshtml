@@ -16,7 +16,7 @@
     }
     <link rel="canonical" href="@pageUrl">
     <meta property="og:url" content="@pageUrl">
-    <meta property="og:type" content="(@ViewData["OgType"] ?? "website")">
+    <meta property="og:type" content="@(ViewData["OgType"] ?? "website")">
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Layout-redesign.css" asp-append-version="true" />
