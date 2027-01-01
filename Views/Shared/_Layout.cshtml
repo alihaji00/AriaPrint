@@ -11,6 +11,12 @@
     <meta property="og:title" content="@(ViewData["Title"] ?? "کافینت آریا")">
     <meta property="og:description" content="@(ViewData["Description"] ?? "خدمات اینترنتی، ثبت‌نام، پرداخت قبوض و غیره")">
     <meta property="og:image" content="@($"{Context.Request.Scheme}://{Context.Request.Host}/og-default.jpg")">
+    @{
+        var pageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.PathBase}{Context.Request.Path}";
+    }
+    <link rel="canonical" href="@pageUrl">
+    <meta property="og:url" content="@pageUrl">
+    <meta property="og:type" content="(@ViewData["OgType"] ?? "website")">
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Layout-redesign.css" asp-append-version="true" />
